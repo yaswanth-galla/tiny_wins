@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tiny Wins | Productivity Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                TINY WINS<span>.</span>
+            </div>
+
+            <p class="menu-heading">WORKSPACE</p>
+
+            <nav class="navigation">
+
+                <button class="nav-link active" data-page="overview">
+                    <span>▦</span> Overview
+                </button>
+
+                <button class="nav-link" data-page="goals">
+                    <span>✓</span> My Goals
+                </button>
+
+                <button class="nav-link" data-page="analytics">
+                    <span>▥</span> Analytics
+                </button>
+
+                <button class="nav-link" data-page="calendar">
+                    <span>▦</span> Calendar
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <button class="nav-link" data-page="settings">
+                    <span>⚙</span> Settings
+                </button>
+
+                <p class="sidebar-note">
+                    Small steps. Big progress.
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <p>YOUR PERSONAL PRODUCTIVITY SPACE</p>
+
+                <div class="profile">
+                    <span class="profile-circle">Y</span>
+                    <span>My Workspace</span>
+                </div>
+
+            </header>
+
+
+            <!-- OVERVIEW PAGE -->
+            
+<!-- OVERVIEW PAGE -->
+<section id="overview" class="page-section">
+
+    <!-- WELCOME -->
+    <div class="welcome">
+
+        <p class="tagline">YOUR DAILY SPACE</p>
+
+        <h1>Make today count.</h1>
+
+        <p class="description">
+            Every little achievement brings you closer
+            to something bigger. Start with one step.
+        </p>
+
+    </div>
+
+
+    <!-- DASHBOARD HEADING -->
+    <div class="dashboard-heading">
+
+        <div>
+            <h2>Your Overview</h2>
+            <p>Here is your productivity summary.</p>
+        </div>
+
+        <button class="view-goals-btn" id="viewGoalsButton">
+            View all goals →
+        </button>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+    <div class="stats-container">
+
+        <div class="stat-card total-card">
+
+            <div class="stat-icon">◎</div>
+
+            <p>Total Goals</p>
+
+            <h2 id="totalGoals">0</h2>
+
+            <span>All your goals</span>
+
+        </div>
+
+
+        <div class="stat-card completed-card">
+
+            <div class="stat-icon">✓</div>
+
+            <p>Completed</p>
+
+            <h2 id="completedGoals">0</h2>
+
+            <span>Goals achieved</span>
+
+        </div>
+
+
+        <div class="stat-card remaining-card">
+
+            <div class="stat-icon">◷</div>
+
+            <p>Remaining</p>
+
+            <h2 id="remainingGoals">0</h2>
+
+            <span>Still in progress</span>
+
+        </div>
+
+
+        <div class="stat-card progress-card">
+
+            <div class="stat-icon">↗</div>
+
+            <p>Progress</p>
+
+            <h2 id="progressPercentage">0%</h2>
+
+            <span>Completion rate</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- DAILY PROGRESS -->
+    <div class="content-card dashboard-progress">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Daily Progress</h2>
+                <p>Keep moving forward.</p>
+            </div>
+
+            <span id="overviewCount">0 of 0 completed</span>
+
+        </div>
+
+
+        <div class="progress-track">
+
+            <div
+                id="progressBar"
+                class="progress-fill">
+            </div>
+
+        </div>
+
+
+        <div class="progress-footer">
+
+            <p id="progressMessage">
+                Start with your first goal today.
+            </p>
+
+            <span id="progressLabel">0%</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- TODAY'S GOALS -->
+    <div class="content-card today-goals">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Today's Goals</h2>
+                <p>Your latest tasks and achievements.</p>
+            </div>
+
+            <button id="viewAllGoalsButton">
+                View all →
+            </button>
+
+        </div>
+
+
+        <ul id="dashboardTaskList"></ul>
+
+        <div id="emptyDashboardMessage">
+            <p>No goals added yet.</p>
+            <span>Start by adding your first goal.</span>
+        </div>
+
+    </div>
+
+
+    <!-- MOTIVATION -->
+    <div class="motivation-card">
+
+        <div>
+            <p class="motivation-label">A LITTLE REMINDER</p>
+
+            <h2 id="motivationTitle">
+                Every small step counts.
+            </h2>
+
+            <p id="motivationText">
+                You don't need to finish everything today.
+                Just keep making progress.
+            </p>
+        </div>
+
+        <span class="motivation-symbol">✦</span>
+
+    </div>
+
+</section>
+
+
+            <!-- MY GOALS PAGE -->
+            
+<!-- GOALS PAGE -->
+<section id="goals" class="page-section">
+
+    <div class="welcome">
+        <p class="tagline">YOUR PERSONAL GOALS</p>
+        <h1>Make progress every day.</h1>
+        <p class="description">
+            Organize your goals, set priorities and
+            keep track of your achievements.
+        </p>
+    </div>
+
+    <!-- ADD GOAL FORM -->
+    <div class="content-card goal-form-card">
+
+        <div class="section-heading">
+            <div>
+                <h2 id="goalFormTitle">Create a New Goal</h2>
+                <p>Add details to organize your goals.</p>
+            </div>
+        </div>
+
+        <form id="taskForm" class="goal-form">
+
+            <div class="form-field full-width">
+                <label for="taskInput">Goal name</label>
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Example: Learn JavaScript"
+                    required
+                >
+            </div>
+
+            <div class="form-field">
+                <label for="categoryInput">Category</label>
+                <select id="categoryInput" required>
+                    <option value="Personal">Personal</option>
+                    <option value="Study">Study</option>
+                    <option value="Work">Work</option>
+                    <option value="Health">Health</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label for="priorityInput">Priority</label>
+                <select id="priorityInput" required>
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+
+            <div class="form-field full-width">
+                <label for="deadlineInput">Deadline</label>
+                <input
+                    type="date"
+                    id="deadlineInput"
+                >
+            </div>
+
+            <div class="form-actions full-width">
+                <button type="submit" id="submitTaskButton">
+                    Add Goal
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelEditButton"
+                    hidden
+                >
+                    Cancel Edit
+                </button>
+            </div>
+
+        </form>
+
+        <p id="message"></p>
+
+    </div>
+
+
+    <!-- GOAL LIST -->
+    <div class="content-card goals-list-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>My Goals</h2>
+                <p>All your goals in one place.</p>
+            </div>
+
+            <span id="taskCount">0 goals</span>
+        </div>
+
+<!-- SEARCH AND FILTERS -->
+<div class="goal-filters">
+
+    <!-- SEARCH -->
+    <div class="filter-field search-field">
+        <label for="searchGoals">Search goals</label>
+
+        <input
+            type="search"
+            id="searchGoals"
+            placeholder="Search by goal name..."
+        >
+    </div>
+
+    <!-- CATEGORY FILTER -->
+    <div class="filter-field">
+        <label for="filterCategory">Category</label>
+
+        <select id="filterCategory">
+            <option value="All">All Categories</option>
+            <option value="Personal">Personal</option>
+            <option value="Study">Study</option>
+            <option value="Work">Work</option>
+            <option value="Health">Health</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+
+    <!-- PRIORITY FILTER -->
+    <div class="filter-field">
+        <label for="filterPriority">Priority</label>
+
+        <select id="filterPriority">
+            <option value="All">All Priorities</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+    </div>
+
+    <!-- STATUS FILTER -->
+    <div class="filter-field">
+        <label for="filterStatus">Status</label>
+
+        <select id="filterStatus">
+            <option value="All">All Goals</option>
+            <option value="Pending">In Progress</option>
+            <option value="Completed">Completed</option>
+        </select>
+    </div>
+
+    <!-- CLEAR FILTERS -->
+    <button type="button" id="clearFiltersButton">
+        Clear Filters
+    </button>
+
+</div>
+
+<p id="filterEmptyMessage" hidden>
+    No matching goals found. Try changing your search or filters.
+</p>
+
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+</section>
+
+
+
+            <!-- ANALYTICS PAGE -->
+            
+<!-- ANALYTICS PAGE -->
+<section id="analytics" class="page-section">
+
+    <!-- PAGE INTRODUCTION -->
+    <div class="welcome">
+
+        <p class="tagline">YOUR PRODUCTIVITY REPORT</p>
+
+        <h1>See how far you've come.</h1>
+
+        <p class="description">
+            Understand your progress, celebrate your achievements
+            and keep improving every day.
+        </p>
+
+    </div>
+
+
+    <!-- ANALYTICS SUMMARY -->
+    <div class="stats-container">
+
+        <div class="stat-card total-card">
+            <div class="stat-icon">◎</div>
+            <p>Total Goals</p>
+            <h2 id="analyticsTotal">0</h2>
+            <span>All goals created</span>
+        </div>
+
+        <div class="stat-card completed-card">
+            <div class="stat-icon">✓</div>
+            <p>Completed Goals</p>
+            <h2 id="analyticsCompleted">0</h2>
+            <span>Goals achieved</span>
+        </div>
+
+        <div class="stat-card remaining-card">
+            <div class="stat-icon">◷</div>
+            <p>Pending Goals</p>
+            <h2 id="analyticsPending">0</h2>
+            <span>Goals remaining</span>
+        </div>
+
+        <div class="stat-card progress-card">
+            <div class="stat-icon">↗</div>
+            <p>Success Rate</p>
+            <h2 id="analyticsRate">0%</h2>
+            <span>Overall completion</span>
+        </div>
+
+    </div>
+
+
+    <!-- WEEKLY PROGRESS -->
+    <div class="content-card analytics-card">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Weekly Progress</h2>
+                <p>Goals completed over the last seven days.</p>
+            </div>
+
+        </div>
+
+        <div id="weeklyChart" class="weekly-chart"></div>
+
+        <p id="weeklySummary" class="analytics-summary">
+            Complete your first goal to start tracking your weekly progress.
+        </p>
+
+    </div>
+
+
+    <!-- MONTHLY STATISTICS -->
+    <div class="content-card analytics-card">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>Monthly Statistics</h2>
+                <p>Your productivity this month.</p>
+            </div>
+
+            <span id="currentMonthLabel"></span>
+
+        </div>
+
+        <div class="monthly-grid">
+
+            <div class="monthly-stat">
+                <span>Goals Created</span>
+                <h2 id="monthlyCreated">0</h2>
+            </div>
+
+            <div class="monthly-stat">
+                <span>Goals Completed</span>
+                <h2 id="monthlyCompleted">0</h2>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PRODUCTIVITY INSIGHT -->
+    <div class="motivation-card analytics-insight">
+
+        <div>
+            <p class="motivation-label">YOUR PRODUCTIVITY INSIGHT</p>
+
+            <h2 id="analyticsInsightTitle">
+                Every achievement starts with one step.
+            </h2>
+
+            <p id="analyticsInsightText">
+                Add and complete goals to discover your productivity patterns.
+            </p>
+        </div>
+
+        <span class="motivation-symbol">✦</span>
+
+    </div>
+
+</section>
+
+
+
+            <!-- CALENDAR PAGE -->
+            <section id="calendar" class="page-section">
+
+                <div class="page-heading">
+                    <p class="tagline">PLAN YOUR DAYS</p>
+                    <h1>Calendar</h1>
+                    <p>Keep track of your upcoming goals and deadlines.</p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Your Calendar</h2>
+                    <p>Your monthly calendar will be built in Module 6.</p>
+                </div>
+
+            </section>
+
+
+            <!-- SETTINGS PAGE -->
+            <section id="settings" class="page-section">
+
+                <div class="page-heading">
+                    <p class="tagline">PERSONALIZE YOUR SPACE</p>
+                    <h1>Settings</h1>
+                    <p>Customize your productivity experience.</p>
+                </div>
+
+                <div class="content-card">
+                    <h2>Preferences</h2>
+                    <p>Theme and other preferences will be added in Module 8.</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
